@@ -1,0 +1,19 @@
+{
+  "name": "house-billing-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun run build.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "bun test",
+    "push": "bun run build && clasp push --force",
+    "deploy": "bun run push && clasp deploy"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.4.1",
+    "@types/bun": "latest",
+    "@types/google-apps-script": "^2.0.15",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

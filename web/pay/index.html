@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Pay via UPI</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; }
+      main { max-width: 420px; margin: 0 auto; padding: 24px 20px 40px; text-align: center; }
+      h1 { font-size: 18px; font-weight: 600; margin: 8px 0 4px; color: #475569; }
+      .amount { font-size: 44px; font-weight: 800; margin: 4px 0; }
+      .note { color: #64748b; margin-bottom: 20px; }
+      a.btn, button.btn { display: block; width: 100%; padding: 16px; margin: 10px 0; border-radius: 14px; border: 0;
+        background: #14201c; color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; }
+      a.alt { background: #fff; color: #14201c; border: 2px solid #14201c; font-size: 16px; padding: 12px; }
+      .qr { background: #fff; display: inline-block; padding: 12px; border-radius: 12px; margin: 16px 0 6px; }
+      .qr img { display: block; width: 220px; height: 220px; image-rendering: pixelated; }
+      .upi { font-family: ui-monospace, monospace; font-size: 17px; background: #e2e8f0; padding: 10px; border-radius: 10px; word-break: break-all; }
+      .muted { color: #64748b; font-size: 14px; }
+      .err { color: #b91c1c; }
+    </style>
+  </head>
+  <body>
+    <main id="root"></main>
+    <script type="module" src="./pay.ts"></script>
+  </body>
+</html>

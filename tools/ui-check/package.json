@@ -1,0 +1,10 @@
+{
+  "name": "house-ui-check",
+  "private": true,
+  "type": "module",
+  "description": "Clicks through the app in headless Chrome against the dev server in demo (mock) mode.",
+  "scripts": {
+    "flows": "bun flows.mjs light 390 780 & bun flows.mjs dark 360 640; wait"
+  },
+  "dependencies": { "puppeteer-core": "^24.0.0" }
+}

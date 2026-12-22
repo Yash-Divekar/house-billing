@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+.clasp.json
+.clasprc.json
+backend/build/
+*.log
+.DS_Store
+tools/ui-check/out/
