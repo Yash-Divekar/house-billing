@@ -199,7 +199,7 @@ function common(db: Db, tenancy: Tenancy): Record<string, string> {
 }
 
 export function makePayLink(db: Db, amount: number, note: string): string {
-  const base = setting(db, 'pay_page_url') || (typeof location !== 'undefined' ? `${location.origin}/pay/` : '/pay/');
+  const base = setting(db, 'pay_page_url') || (typeof location !== 'undefined' ? new URL('pay/', location.href).href : '/pay/');
   return payLink({ base, amount, note });
 }
 

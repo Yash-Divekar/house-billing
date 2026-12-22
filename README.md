@@ -5,7 +5,7 @@ Includes tenant onboarding and move-out with deposit settlement.
 
 - **Restarting? Read [HANDOFF.md](HANDOFF.md) first.**
 - **Design:** [DESIGN-NOTES.md](DESIGN-NOTES.md) · [GLOSSARY.md](GLOSSARY.md) · [docs/adr/](docs/adr/) · [BUILD-PLAN.md](BUILD-PLAN.md)
-- **Running cost:** ₹0. Google Sheet + Drive + Apps Script, Gemini free tier, Cloudflare Pages, WhatsApp `wa.me` links.
+- **Running cost:** ₹0. Google Sheet + Drive + Apps Script, Gemini free tier, GitHub Pages, WhatsApp `wa.me` links.
 
 ```
 shared/    data model, Sheet schema, API contract, default templates (used by both sides)
@@ -23,12 +23,10 @@ Open the URL on your phone or in a narrow browser window → Server URL `mock`, 
 ## Go live
 
 1. **Backend:** follow [backend/README.md](backend/README.md). You'll end with a web app URL ending in `/exec`.
-2. **Web app on Cloudflare Pages** (free, private GitHub repo is fine):
-   1. Push this repo to GitHub (private).
-   2. Cloudflare dashboard → *Workers & Pages* → *Create* → *Pages* → connect the repo.
-   3. Root directory `web`, build command `bun install && bun run build`, output directory `dist`.
-   4. Environment variables: `VITE_API_URL` = your `/exec` URL, `VITE_UPI_ID` = the UPI ID tenants pay to, `VITE_UPI_PAYEE` = your name as UPI apps show it. The pay page only ever pays this UPI ID; to change it, change the variable and deploy again.
-   5. Deploy → open `https://<project>.pages.dev` on your phone → *Add to Home Screen*.
+2. **Web app on GitHub Pages** (free; on a free account the repo must be public, so never commit tenant data or keys):
+   1. Every push to `main` tests, builds and publishes it (`.github/workflows/deploy.yml`).
+   2. Repo → *Settings* → *Secrets and variables* → *Actions* → *Variables*: `VITE_UPI_ID` = the UPI ID tenants pay to, `VITE_UPI_PAYEE` = your name as UPI apps show it. The pay page only ever pays this UPI ID; to change it, change the variable and run *Actions → Deploy* again.
+   3. Open https://yash-divekar.github.io/house-billing/ on your phone → *Add to Home Screen*. On the login screen, paste your `/exec` URL as the Server (once per device; it's kept out of the public site on purpose).
 3. **In the app:** Settings → your name and the same UPI ID (default rate is ₹11). Then **Flats and meter order** → add your 9 flats in walking order. In **Flats**, open each one → *Add tenant* → their details, **First month to bill**, what they **owe today**, and their last meter reading.
 4. **Check before relying on it (BUILD-PLAN M0):** on your phone, verify that
    - the AI reads your real meter photos well,

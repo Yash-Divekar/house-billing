@@ -33,7 +33,7 @@ Built from [DESIGN-NOTES.md](./DESIGN-NOTES.md) (decisions 1–28) and [GLOSSARY
 |---|---|---|
 | Frontend | Vite + Preact + TypeScript + `vite-plugin-pwa` | Small download, installable, works offline |
 | Phone storage | IndexedDB via Dexie | Data cache, queue of changes not yet synced, photos taken but not yet uploaded |
-| Hosting | **Cloudflare Pages** (free, works with a private GitHub repo) | GitHub Pages is only free for public repos |
+| Hosting | **GitHub Pages** (free, the repo is public) | One place for code and site. The code holds no tenant data or keys |
 | Backend | Google Apps Script web app, TypeScript via `clasp` + esbuild | Free forever, no pausing, sits right next to the Sheet and Drive |
 | Data | One Google Sheet (tabs in §3) | Master record (ADR 0001) |
 | Photos | Google Drive folder `/House/Readings/YYYY-MM/` | ~150 KB per photo |
@@ -181,12 +181,12 @@ Throwaway tests. Don't build anything else until these pass.
 
 | Item | Free tier used | Cost |
 |---|---|---|
-| Cloudflare Pages | Static site, private repo | ₹0 |
+| GitHub Pages | Static site, public repo | ₹0 |
 | Google Apps Script | Far below the daily limits (~100 calls/month) | ₹0 |
 | Google Sheet + Drive | ~15 MB of photos per year out of 15 GB | ₹0 |
 | Gemini API | ~10 calls/month on the free tier | ₹0 |
 | WhatsApp | Personal number, `wa.me` links | ₹0 |
-| Domain | Uses `*.pages.dev`, no custom domain | ₹0 |
+| Domain | Uses `*.github.io`, no custom domain | ₹0 |
 
 **Deploy steps** (will become a setup checklist): create the Google Sheet → `clasp create` and push → set Script Properties → run the `setPassword()` script → deploy as web app → copy the URL into the website's `.env` → connect the repo to Cloudflare Pages → open the site on the phone → Add to Home Screen.
 

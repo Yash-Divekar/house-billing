@@ -39,7 +39,7 @@ export function Settings() {
       {field('landlord_name', setting(d, 'landlord_name') || 'Not set')}
       {field('upi_id', setting(d, 'upi_id') || 'Not set')}
       {!demo && setting(d, 'upi_id') !== (import.meta.env.VITE_UPI_ID ?? '') && (
-        <p class="note" style="margin-top:12px">The pay link sends money to {import.meta.env.VITE_UPI_ID || 'nobody yet'}, not to this UPI ID. To change it, set VITE_UPI_ID in Cloudflare and deploy again.</p>
+        <p class="note" style="margin-top:12px">The pay link sends money to {import.meta.env.VITE_UPI_ID || 'nobody yet'}, not to this UPI ID. To change it, set VITE_UPI_ID in GitHub and deploy again.</p>
       )}
       <Row title="Flats and meter order" sub={plural(d.Units.length, 'flat')} onClick={() => go('/settings/flats')} />
       <Row title="WhatsApp messages" sub="Change the wording" onClick={() => go('/settings/messages')} />

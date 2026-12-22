@@ -5,7 +5,7 @@ _Last updated: 22 Dec 2026_
 **Now:** the new UI (Home, Bills, Flats and the Walk) is built in the real app and the old screens are deleted. Next is the real-world test below. The approved mock-up is in `mockup/`; decisions are in `DESIGN-NOTES.md` 24 and 29 to 43. A copy of the project with the old UI is in `../House-before-new-ui.tgz`.
 
 ## In one line
-A free, phone-first app that bills 9 tenants each month. You photograph each meter, the AI reads it, you confirm, and the bill (rent + electricity) goes out on WhatsApp. It also handles tenant onboarding and move-out. **The code is built and works in demo mode. Nothing is deployed yet.**
+A free, phone-first app that bills 9 tenants each month. You photograph each meter, the AI reads it, you confirm, and the bill (rent + electricity) goes out on WhatsApp. It also handles tenant onboarding and move-out. **The code is built and works in demo mode. The web app is on GitHub Pages; the Google backend isn't set up yet.**
 
 ## Read these first (in this order)
 1. `DESIGN-NOTES.md`: every decision made so far (43 numbered). Read it before changing behaviour.
@@ -25,8 +25,8 @@ A free, phone-first app that bills 9 tenants each month. You photograph each met
 | UPI pay page (`web/pay/`) | ✅ Works in a browser. **Not tried with real UPI apps** |
 | End-to-end in demo mode | ✅ `flows.mjs` clicks through the Walk (slow AI, unreadable, misread, all skips, replaced meter), bills, sending, payment, correction, move-in, move-out and the photo link, and checks the amounts |
 | Real phone, Google, Gemini, WhatsApp | ❌ Not done yet (milestone M0) |
-| Deployment | ❌ Not done |
-| Git | On `main`, pushed to a private GitHub repo |
+| Deployment | Web app: GitHub Pages. Google backend: ❌ not done |
+| Git | On `main`, pushed to GitHub (`Yash-Divekar/house-billing`, public because free GitHub Pages needs it) |
 
 ## Restart in 2 minutes
 Tools on this Mac: **Bun** (no Node installed). Chrome is used for UI checks.
@@ -47,9 +47,9 @@ cd tools/ui-check && bun install && bun run flows   # both themes, about a minut
 ```
 
 ## Next steps (in order)
-1. ✅ **Commit the work** and push it to a private GitHub repo.
+1. ✅ **Commit the work** and push it to GitHub.
 2. **Deploy the backend.** Follow `backend/README.md` (clasp login → push → Script Properties `APP_USERNAME`, `APP_PASSWORD`, `GEMINI_API_KEY` → run `setup()` → deploy as web app → copy the `/exec` URL).
-3. **Deploy the web app.** Cloudflare Pages, root `web`, build `bun install && bun run build`, output `dist`, env `VITE_API_URL=<exec URL>`, `VITE_UPI_ID` and `VITE_UPI_PAYEE`.
+3. **Web app:** every push to `main` publishes it to https://yash-divekar.github.io/house-billing/. Still to do: set the repo variables `VITE_UPI_ID` and `VITE_UPI_PAYEE` (README, step 2), then paste the `/exec` URL on the login screen.
 4. **M0 checks on your real phone:**
    - Does Gemini read your actual meter photos? Try 10.
    - Does the pay link open GPay/PhonePe with the amount filled in? Some apps block link payments to personal UPI IDs; the UPI ID and QR code are the fallback.

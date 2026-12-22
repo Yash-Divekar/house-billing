@@ -10,7 +10,7 @@ import { formatDate, formatDay, formatInr, formatMonth, formatPhone, normalisePh
 import { usePhoto } from '../ui/Capture';
 import { Button, Code, DeleteButton, Field, Line, NumField, Page, Row, Sheet, inr, plural, toast, unitCode } from '../ui/components';
 import { Icon } from '../ui/icons';
-import { fileToBase64 } from '../ui/photo';
+import { documentUpload } from '../ui/photo';
 import { go } from '../ui/router';
 import { PaymentSheet } from './Payment';
 
@@ -307,7 +307,7 @@ export function Documents({ tenantId }: { tenantId: string }) {
     let folderId = tenant.documents_folder_id;
     try {
       for (const file of files) {
-        folderId = (await call('uploadDocument', { base64: await fileToBase64(file), mimeType: file.type, fileName: file.name, tenantName: tenant.name })).folderId;
+        folderId = (await call('uploadDocument', { ...(await documentUpload(file)), tenantName: tenant.name })).folderId;
       }
       toast(`${plural(files.length, 'document')} saved`);
     } catch (e) {

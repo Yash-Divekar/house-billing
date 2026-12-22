@@ -49,6 +49,8 @@ Terms are defined in [GLOSSARY.md](./GLOSSARY.md).
 | 41 | Reminders | In the app only. No emails or push notifications. |
 | 42 | Shipping | Clickable mock-up first. After approval, rebuild every screen and delete the old UI. |
 | 43 | Photos and videos of a flat | Each Unit has one link to a Drive folder, added or changed at any time, with a "Copy link" button. Nothing is uploaded or sent from the app. |
+| 44 | Web hosting | GitHub Pages, with a public repo. The backend address is typed at login, not built into the public site. |
+| 45 | Photo size | Meter photos: at most 1024 px. Photos of Tenant Documents: at most 2000 px, so small print stays readable. PDFs are stored as they are. |
 
 ## Billing Run flow (as described)
 
